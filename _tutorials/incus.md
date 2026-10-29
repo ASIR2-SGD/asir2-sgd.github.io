@@ -284,10 +284,46 @@ $ incus storage set <pool_name> size=<new_size>GiB
  $ incus storage volume import default ~/Download/file.iso file.iso --type=iso
  $ incus config device add <insance> boot-media disk pool=default source=file.iso boot.priority=10
  ```
+* USB
+Acceder al dispositivo USB desde la instancia 
+```bash
+$ lsusb
+Bus 002 Device 002: ID 30de:6545 KIOXIA TransMemory
+$ incus config device add <instance> ext-usb usb vendorid=39de productid=6545 boot.priority=10
+```
+
+Boot from USB
+```bash
+incus config device add <instance> usb-boot disk source=/dev/sdd boot.priority=10
+```
+
+Boot from UEFI USB with QEMU (testing purposes)
+```bash
+sudo qemu-system-x86_64 --enable-kvm -m 4096 -bios /usr/share/ovmf/OVMF.fd -drive file=/dev/sdd,format=raw -boot menu=on
+```
 
 
+### Projects
+Podemos agrupar las instancias relacionadas en projectos. Cada projecto puede tener perfiles, networks, storege and images específicas.
 
+[!NOTE]
+> Para mantener nuestras networks aisladas en cada projecto, tenemos que activar `features.networks` en el projecto.
+`incus project set <project_name> features.networks=true`
 
+```bash
+$ incus project create <project_name>
+$ incus project create <project_name> --config features.networks=true  #isolate networks
+$ incus project set <project_name> limits.containers=5
+$ incus project list
+$ incus project switch <project_name>
+$ incus project show <project_name>
+ ```
+
+ [!NOTE]
+> Por defecto los _profiles_ son aislados por projecto, por lo tanto no tienen acceso al perfil por defecto. Será necesario copiar el perfil por defecto para poder crear instancias.
+`incus profile show default --project default | incus profile edit default`
+
+ 
  ### Custom images 
  #### [Linux based images](https://discussion.scottibyte.com/t/incus-virtual-machine-custom-installation/407)
  ```bash
@@ -318,6 +354,8 @@ $ incus config device remove win11 virtio
 $ incus publish win11 --alias win11-image
  ```
 ### Running Graphical Applications in Incus Containers
+
+**Opción 1. Creando un perfil**
 * Descargar _X11.profile_
 ```bash
 $ wget -O ~/X11.profile https://raw.githubusercontent.com/ASIR2-SGD/asir2-sgd.github.io/refs/heads/main/resources/files/X11-mini.profile
@@ -337,7 +375,7 @@ $ incus profile add profile <instance> X11
 incus exec <instance> -- bash -c 'cat > /etc/profile.d/lxc-x11.sh << EOF
 export DISPLAY=:0
 export PULSE_SERVER=/mnt/pulse.sock
-export export XDG_SESSION_TYPE=x11
+export XDG_SESSION_TYPE=x11
 ln -fs /mnt/X0 /tmp/.X11-unix/X0
 EOF
 '
@@ -351,6 +389,22 @@ EOF
 
 ```bash
 incus profile edit X11
+```
+
+**Opción 2. Sin crear perfil**
+```bash
+    incus config device add lan3 X11 proxy bind=instance connect=unix:/tmp/.X11-unix/X0 \
+    uid=1000 gid=1000 mode=0700 \
+    listen=unix:/tmp/.X11-unix/X0 \
+    security.gid=$(id -u) security.uid=$(id -g)
+```
+
+```bash
+incus exec <instance> -- bash -c 'cat > /etc/profile.d/lxc-x11.sh << EOF
+export DISPLAY=:0
+export XDG_SESSION_TYPE=x11
+EOF
+'
 ```
 
 Para comprobar que las aplicaciones gráficas y el audio funciona desde el contenedor, instalaremos las siguientes aplicaciones y utilidades

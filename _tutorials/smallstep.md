@@ -6,6 +6,21 @@ title: smallstep
 
 Smallsteps permite la creación y gestión de una CA en la que los clientes pueden solicitar certificados y renovarlos de forma automática mediante el protocolo ACME.
 
+## TLS
+Transport Layer Security (TLS) is a cryptographic protocol that protects data privacy, integrity, and authenticity across computer networks, most notably powering HTTPS on the web.
+
+*TLS vs. SSL*
+
+>SSL was specified and implemented in the mid-1990s by the then-browser manufacturer Netscape Navigator.
+>TLS is an enhancement of SSL.
+>The standardisation of TLS is carried out by the Internet Engineering Task Force (IETF). IETF develops and maintains standards and best practices for the Interne
+
+
+*Protocolo*
+
+![TLS 1.3 Protocol]({% link /resources/img/TLS_1_3_protocol.webp %})
+
+
 ## Servidor
 
 ```bash
@@ -163,6 +178,7 @@ TODO
 ## Links
 * [Self-Hosted TRUST with your own Certificate Authority!](https://www.apalrd.net/posts/2023/network_acme/#install-smallstep)
 * [How to Create a Certificate Authority Server via SmallStepCA](https://medium.com/@ed-roof-maker/how-to-create-a-certificate-authority-server-via-smallstepca-786cbb201016)
+* [Step-ca official tutorial](https://smallstep.com/docs/step-ca/)
 
 
 

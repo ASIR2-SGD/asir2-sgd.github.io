@@ -72,7 +72,7 @@ setfacl -b archivo.txt`
 ```
 
 Muchas veces es necesario que todos los elementos, archivos o directorios, que sean creados dentro de un directorio, obtengan las mismas ACL’s que el directorio padre. Esto puede lograrse con el modificador `-d` o `--default` de `setfacl`
-```
+```bash
 setfacl -dm u:andy:r directorio/
 ```
 La máscara marcará el **límite máximo** de permisos de la clase grupo actualmente configurados, y se actualizará cada vez que carguemos una nueva ACL.
@@ -178,4 +178,8 @@ El fichero `Taskfile` entregado debe tener como mínimo las siguienes tareas:
 
 >[!WARNING]
 > El fichero entregado se debe ejecutar sin ningún error y reproducir el escenario esperado de la actividad.
+
+# Links
+[ACL: Access Control Lists y los permisos en GNU/Linux](https://juncotic.com/acl-access-control-lists-y-los-permisos-en-gnu-linux/)
+
 

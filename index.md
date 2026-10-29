@@ -17,6 +17,7 @@
 ## Criptografia
 * [GPG]({% link _tutorials/GPG.md %})
 * [PKI / OpenSSL]({% link _tutorials/openssl-pki.md %})
+* [PKI / Smallstep]({% link _tutorials/smallstep.md %})
 * [Apache / TLS]({% link _tutorials/apache_tls_pki.md %})
 
 ## Autenticación
