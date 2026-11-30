@@ -1,0 +1,66 @@
+---
+layout: default
+title: sssd-pam-ldap
+---
+# Autenticación en linux con un identity provider
+
+## Definiciónes
+* **Identity Provider (IdP)** 
+Actúa como un sistema centralizado que almacena, gestiona y autentica las identidades digitales de los usuarios
+
+* **LDAP. Lightweight Directory Access Protocol**
+Protocolo estandar abierto usado para el acceso y manejo de un directory de información a traves de una red IP. su uso principal es para la centralización de autenticación de usuarios, autorización y almacenamiento de información sobre usuarios,dispositivos organizados de forma jerárquica (árbol)
+
+* **PAM. Plugable Authentication Module**
+Es un componente de software en sistemas Linux y Unix que gestiona cómo las aplicaciones verifican la identidad de los usuarios sin tener que programar la seguridad desde cero.
+
+* **SSSD. System Security Services Daemon**
+Es un servicio en sistemas Linux que actúa como un intermediario para gestionar el acceso y la autenticación de usuarios con servidores centrales.
+
+* **NSS. Name Service Switch**
+Define de dónde y en qué orden obtiene Linux información como usuarios, grupos, nombres de host o servicios
+
+
+## Componentes
+
+### NSS 
+NSS define donde y en que orden debe el sistema buscar información de los usuarios, grupos o nombres de domino(hosts)
+
+La configuración del servicio está en el fichero `/etc/nsswitch.conf`
+
+Podemos utilizar el comando `getent` para obtener información de los usuarios/grupos/hosts y comprobar si el servicio está configurado correctamente.
+
+```bash
+getent passwd <user>
+getent group <group>
+getent hosts <host>
+```
+
+### PAM
+PAM actúa como un intermediario entre las aplicaciones y los métodos de autenticación (contraseñas locales, huella digital, tarjetas inteligentes, LDAP, autenticación en dos pasos, etc.).
+En lugar de que cada programa (como login, ssh, o sudo) tenga su propio sistema de contraseñas, todos le delegan esa tarea a PAM.
+
+La configuración del mismo se encuentra en `/etc/pam.d`
+
+Ejemplos, el fichero `/etc/pam.d/login` además otras de muchas mas opciones tiene la siguiente:
+```bash
+auth    [success=2 default=ignore]      pam_unix.so nullok
+auth    [success=1 default=ignore]      pam_ldap.so
+auth    requisite                       pam_deny.so
+auth    required                        pam_permit.so
+```
+Con estas lineas, estamos cofigurando el programa `login` para que lleve a cabo una autenticación con los usuarios locales, en caso de fallar, la llevará a cabo con los usuarios de ldap.
+
+
+### SSSD
+ Es un servicio del sistema que permite acceder a directorios remotos y mecanismos de autenticación. Puede conectar un sistema local, o a un provider, por ejemplo un directorio LDAP. 
+ La configuración del mismo se lleva a cabo mediante el fichero `/etc/sssd/sssd.conf`
+
+
+## Práctica
+
+
+## Anexo I. Links
+
+* [How to set up SSSD with LDAP](https://ubuntu.com/server/docs/how-to/sssd/with-ldap/)
+
