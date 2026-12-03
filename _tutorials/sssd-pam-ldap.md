@@ -64,3 +64,22 @@ Con estas lineas, estamos cofigurando el programa `login` para que lleve a cabo 
 
 * [How to set up SSSD with LDAP](https://ubuntu.com/server/docs/how-to/sssd/with-ldap/)
 
+
+## Anexo II. sssd.conf
+[sssd]
+config_file_version = 2
+domains = ies.grao
+
+[domain/ies.grao]
+enumerate = true
+id_provider = ldap
+auth_provider = ldap
+ldap_uri = ldap://ldap.ies.grao
+cache_credentials = True
+ldap_search_base = dc=ies,dc=grao
+ldap_default_bind_dn = cn=admin,dc=ies,dc=grao
+ldap_default_authtok_type = password
+ldap_default_authtok = 1
+ldap_schema = rfc2307
+ldap_group_member = memberUid
+
