@@ -2,7 +2,7 @@
 layout: default
 title: sssd-pam-ldap
 ---
-# Autenticación en linux con un identity provider
+# Autenticación en linux con ldap
 
 ## Definiciónes
 * **Identity Provider (IdP)** 
@@ -59,10 +59,28 @@ Con estas lineas, estamos cofigurando el programa `login` para que lleve a cabo 
 
 ## Práctica
 
+El objetivo de la práctica es que un cliente linux sea capaz de autenticarse con un usuario existente en ldap.
+Para ello deberemos haber activado TLS/LDAPS en nuestro servidor ldap
+
+Podemos comprobarlo desde el cliente linux instalando `ldap-utils` y ejecutando el siguiente comando
+
+```bash
+ldapwhoami -ZZ -H ldap://10.148.0.30 -x
+```
+
+Para integrar la autenticación en ldap instalaremos el paquete sssd y modificaremos el fichero de configuración `/etc/sssd/sssd.conf`
+
+Podemos comprobar el correcto funcionamiento del sistema de autenticación con ldap mediante el comando
+```bash
+getent passwd alumno_asir2
+getent passwd alumno
+getent passwd profesor
+```
 
 ## Anexo I. Links
 
 * [How to set up SSSD with LDAP](https://ubuntu.com/server/docs/how-to/sssd/with-ldap/)
+
 
 
 ## Anexo II. sssd.conf

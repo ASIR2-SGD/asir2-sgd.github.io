@@ -1,6 +1,6 @@
 ---
 layout: default
-title: smallstep
+title: silverbullet
 ---
 # Silverbullet with Caddy
 

@@ -302,6 +302,12 @@ Boot from UEFI USB with QEMU (testing purposes)
 sudo qemu-system-x86_64 --enable-kvm -m 4096 -bios /usr/share/ovmf/OVMF.fd -drive file=/dev/sdd,format=raw -boot menu=on
 ```
 
+Legacy VM (CSM not UEFI)
+```bash
+incus config set <vm-name> security.csm=true security.secureboot=false
+```
+
+
 
 ### Projects
 Podemos agrupar las instancias relacionadas en projectos. Cada projecto puede tener perfiles, networks, storege and images específicas.
@@ -324,9 +330,19 @@ $ incus project show <project_name>
 `incus profile show default --project default | incus profile edit default`
 
  
- ### Custom images 
- #### [Linux based images](https://discussion.scottibyte.com/t/incus-virtual-machine-custom-installation/407)
- ```bash
+### Custom images 
+
+#### Install Freedos in USB through incus VM
+```bash
+$ incus init broker --empty --vm -c security.csm=true security.secureboot=false
+$ incus init broker --empty --vm -c security.csm=true security.secureboot=false
+$ incus init broker --empty --vm -c security.csm=true security.secureboot=false
+
+
+```
+
+#### [Linux based images](https://discussion.scottibyte.com/t/incus-virtual-machine-custom-installation/407)
+```bash
 $ incus init mint --empty --vm
 $ incus config device override mint root size=20GiB
 $ incus config set mint limits.cpu=4 limits.memory=4GiB
@@ -337,9 +353,9 @@ $ incus console mint --type=vga
 $ incus publish mint --alias mint22-image
 $ incus launch --vm mint22-image mint22 -c limits.memory=4GiB -c limits.cpu=4 -c security.secureboot=false --console=vga
 
- ```
-  #### [Windows based](https://discussion.scottibyte.com/t/super-easy-windows-11-install-in-an-incus-vm/679)
- ```bash
+```
+#### [Windows based](https://discussion.scottibyte.com/t/super-easy-windows-11-install-in-an-incus-vm/679)
+```bash
 $ wget https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/virtio-win-0.1.271-1/virtio-win-0.1.271.iso
 $ incus init win11 --empty --vm
 $ incus config device override win11 root size=85GiB
@@ -352,7 +368,7 @@ $ incus console win11 --type=vga
 $ incus config device remove win11 install
 $ incus config device remove win11 virtio
 $ incus publish win11 --alias win11-image
- ```
+```
 ### Running Graphical Applications in Incus Containers
 
 **Opción 1. Creando un perfil**

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Lista de control de accesos ACL"
+title: "acl"
 ---
 # Lista de control de accesos (ACL)
 
