@@ -37,8 +37,8 @@ Inserta el diagrama de red dibujado en papel donde se representa:
 apt-get install slapd ldap-utils
 ```
 
-> **note** Note
-> Para cambiar el sufijo de nuestro directorio de información (DIT) así como establecer la contraseña de administrador ejecutamos el comando _dpkg-reconfigure slapd_
+> [!NOTE]
+ra cambiar el sufijo de nuestro directorio de información (DIT) así como establecer la contraseña de administrador ejecutamos el comando _dpkg-reconfigure slapd_
 
 ### Config tree
 Las nuevas versiones de _slapd_ se configuran desde el propio servicio por un DIT separado, permitiendo configuración dinámica sin necesidad de parar el servicio.
@@ -70,7 +70,7 @@ olcRootPW: {SSHA}01WgRvp52nkg3K4q5ERLUGuWVQZhVgGA
 EOF
 ```
 
-> **note** Note
+> [!NOTE] 
 > Para generar el hash de la contraseña utilizaremos la utilidad `slappasswd`
 
 ```bash
@@ -279,7 +279,7 @@ ldapsearch -ZZ -D cn=admin,dc=ies,dc=grao -w 1 -b uid=profesor,ou=People,dc=ies,
 ...
 ```
 
-> **note** Note
+> [!NOTE]
 > Notar la opción ‘+‘ en la búsqueda para obtener el atributo memberOf (atributo operacional)
 
 
@@ -313,7 +313,7 @@ La configuración de lldap está en el fichero _/etc/lldap/lldap_config.toml_
 
 ## Administración
 LLdap dispone de una WebUI en el puerto 17170 para la creación sencilla de usuarios y grupos. El servidor _ldap_ está asociado al puerto 3890
-> **note** Note
+> [!NOTE] 
 > El usuario por defecto para la WebUI es admin/password
 
 ### lldap-cli
