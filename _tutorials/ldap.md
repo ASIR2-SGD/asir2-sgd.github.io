@@ -38,7 +38,7 @@ apt-get install slapd ldap-utils
 ```
 
 > [!NOTE]
-ra cambiar el sufijo de nuestro directorio de información (DIT) así como establecer la contraseña de administrador ejecutamos el comando _dpkg-reconfigure slapd_
+> Para cambiar el sufijo de nuestro directorio de información (DIT) así como establecer la contraseña de administrador ejecutamos el comando _dpkg-reconfigure slapd_
 
 ### Config tree
 Las nuevas versiones de _slapd_ se configuran desde el propio servicio por un DIT separado, permitiendo configuración dinámica sin necesidad de parar el servicio.
